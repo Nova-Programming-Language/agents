@@ -1,116 +1,81 @@
 # Document Quality Standards
 
-Agents default to terse bullet lists. These standards exist to produce
-documents that are actually useful for guiding implementation.
+Agents default to terse bullet lists. These standards produce documents
+that guide implementation.
 
-## Purpose
+## Readers
 
-An architecture document prevents implementation drift, consumer-side
-recovery, and incomplete changes; that is why it must answer the three
-questions in `../SKILL.md` without the reader looking at code.
+Two audiences: orientation readers (executive summary and overview, a few
+minutes) and implementation readers (components and change patterns, a
+careful read). The summary answers "what and why"; the detail answers "how
+and what else".
 
-## Summary vs Detail
+## Writing
 
-Two audiences: orientation readers (executive summary + process view,
-under 2 minutes) and implementation readers (component architecture +
-change patterns, careful read). The summary answers "what and why"; the
-detail answers "how and what else."
+State the rule, explain why, and state what breaks when it is violated.
+Use paragraphs for reasoning and lists only for enumerations: a bullet list
+of decisions loses the causal links between them. Use bold callouts
+(**Invariant:**, **Not responsible for:**, **Input:**/**Output:**) as
+landmarks, with prose around them giving the reasons.
 
-## Prose Requirements
+Weak: `- owns the index` / `- invariant: entries are available`
 
-**Reasoning, not just facts.** State the rule, explain why, state what
-breaks when violated.
-
-Bad: "TypeMap is authoritative for expression types."
-Good: "TypeMap is authoritative for expression types. Later phases must
-not recover them from AST shape or RHS values, because those sources
-can diverge after inference/coercion/substitution."
-
-**Paragraphs for reasoning, lists for enumerations.** Don't use bullet
-lists for architectural decisions — the compression loses causal
-connections.
-
-**Scannable callouts.** Use bold-prefixed **Invariant:**, **Not
-responsible for:**, **Input:**/**Output:** as landmarks. Prose around
-them provides reasoning. Both are needed.
+Strong: "The catalog owns the index. Readers take entries from it and never
+rebuild them from file names, because the two can disagree after a rename;
+a missing entry is an internal error."
 
 ## Document Structure
 
-### 1. Header and Cross-References
-Status, date, links to related docs and specs. Add or update this doc's rows
-in the project's architecture map (the source paths it governs) — skills use
-the map to find the doc for a changed file. See
-`../../references/architecture-docs.md`.
+Write these sections, in this order:
 
-### 2. Executive Summary
-2-4 paragraphs: what the component does, its output contract, key
-invariant, most common implementation mistake. Write last. Not a
-purpose statement — explain what the architecture prevents.
+1. **Header.** Title, links to related docs and specs. Add or update this
+   doc's rows in the project's architecture map
+   (`../../references/architecture-docs.md`).
+2. **Executive summary.** A few paragraphs, written last: what the
+   component does, its output contract, its key invariant, and the most
+   common implementation mistake. Explain what the architecture prevents,
+   not only its purpose. Test: can an agent tell where a bug belongs from
+   this alone?
+3. **Overview.** How data or control moves through the component, with a
+   diagram where it helps and prose on the guarantees at each stage. Test:
+   can an agent trace input to output?
+4. **Components.** Per component: what it owns, reads and writes (name the
+   types), an **Invariant:** and a **Not responsible for:**. Explain why
+   each boundary is where it is. Test: does every component have all three?
+5. **Key internal abstractions.** Supporting structures that do not cross
+   the output boundary, with the same treatment.
+6. **Detailed behavior.** Per stage or operation: input, output and rules,
+   at architecture level. Point to specs for exhaustive detail.
+7. **Common Change Patterns.** Required. For each common kind of change,
+   which components must be updated and in what order. Test: does an agent
+   know every file to touch?
+8. **Error model and missing data.** How errors propagate, how missing data
+   is handled, and the forbidden fallbacks, with concrete examples.
+9. **Cross-document concerns.** Behavior that crosses components, citing
+   the authoritative docs.
 
-### 3. Process View
-Pipeline diagram with prose explaining state transitions and guarantees.
-Readable in under a minute.
-
-### 4. Component Architecture
-Core of the document. Per component:
-- What it owns, reads, writes (name the types)
-- **Invariant:** bold callout, concrete enough to validate
-- **Not responsible for:** bold callout — prevents misplaced logic
-
-Write in prose with reasoning, not just bullets. Explain *why* boundaries
-are where they are.
-
-### 5. Key Internal Abstractions
-Supporting data structures that don't cross the output boundary. Same
-ownership/invariant/not-responsible-for treatment.
-
-### 6. Detailed Phase Sections
-Per-phase input, output, rules. Architecture level — point to spec docs
-for exhaustive schema details.
-
-### 7. Common Change Patterns
-**Not optional.** Highest-leverage section. For each common modification
-type, list which components must be updated and in what order.
-
-### 8. Error Model and Missing-Data Behavior
-Error propagation, missing-data handling, forbidden fallback patterns
-with concrete examples.
-
-### 9. Cross-Document Concerns
-Cross-module behavior referencing authoritative docs.
-
-## Prose Example
-
-**Weak:** `- owns TypeMap` / `- invariant: resolved metadata available`
-
-**Strong:** "The constraint system owns `TypeMap`. Later phases obtain
-resolved facts from it and do not recover them from syntax or symbol
-names — this prevents consumer-side recovery throughout the pipeline."
-
-State what, why, and what it prevents.
-
-## Required Sections
-
-| Section | Quality test |
-|---|---|
-| Executive Summary | Can an agent identify where a bug belongs from this alone? |
-| Process View | Can an agent trace data flow from input to output? |
-| Component Architecture | Every component has owned state, invariant, not-responsible-for? |
-| Common Change Patterns | Agent knows every file to touch for each change type? |
-| Error/Missing-Data | Forbidden patterns named with concrete examples? |
+Add other sections when the component needs them, as long as each holds
+architecture (a mechanism, an invariant, an algorithm, a boundary) and has
+one clear subject. Review findings, decision records, progress status and
+migration plans are never sections.
 
 ## Anti-Patterns
 
 - **Keyword document**: bullet lists of terms that pass presence checks
   but don't guide implementation.
-- **Specification-as-architecture**: exhaustive variant/field listings
+- **Specification as architecture**: exhaustive variant or field listings
   instead of boundaries and invariants. Point to spec docs.
-- **Missing change patterns**: thorough description, no modification guide.
-- **Prose-free invariant**: "all nodes have types" without explaining
-  what breaks downstream or what the forbidden recovery is.
-- **Process history**: rulings, who decided what and when, review or audit
-  rounds, dates and commit hashes. The doc states the current design; cite
-  the spec section a rule rests on, not the decision behind it. History goes
+- **Prose-free invariant**: "all entries are present" without saying what
+  breaks downstream or what the forbidden recovery is.
+- **Process history and outside context**: rulings, who decided what and
+  when, review or audit rounds, dates, commit hashes, and names a reader of
+  the repo cannot resolve (review rounds, notes files, internal labels).
+  State the rule itself and cite the spec section it rests on. History goes
   in project notes.
+- **Migration in the doc**: migration steps, what gets deleted, a
+  description of the current implementation, or text that holds only until
+  a step lands. Define the component as designed; the plan for reaching it
+  goes in project notes. An older design may appear only as a contrast that
+  explains a choice in the new one.
 - **Machine-local references**: absolute or scratch paths, and `file:line`
   citations. Cite repo-relative paths and name functions or types.

@@ -7,7 +7,7 @@ projects. Read `../../design/references/document-quality.md` for standards.
 ## Architecture Drafts
 
 ### Structure
-- Executive summary (2-4 paragraphs, not a one-line purpose statement)?
+- Executive summary (a few paragraphs, not a one-line purpose statement)?
 - Process view or pipeline diagram?
 - The project's architecture map has rows for the source paths this doc governs?
 - Every component has **Invariant** and **Not responsible for** callouts?
