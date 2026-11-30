@@ -112,6 +112,14 @@ running agent keeps its model, so a change applies only to agents spawned
 after it. If an agent on the cheaper tier misses something, or an audit
 underperforms, change the mix and record it in LOG.md.
 
+### Check the Cost of a Direction
+
+If a direction is turning into much more work than its benefit seems to
+justify (repeated rounds that keep finding new cases, tracing quirks of
+existing behaviour, a large share of the budget), stop and ask the human
+before going further. Say what it is costing, offer a cheaper way to meet
+their goal, and recommend one.
+
 ### Delegated Package Onboarding
 
 For any worker touching or validating a package repository, brief it and
