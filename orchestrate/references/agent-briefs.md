@@ -97,6 +97,9 @@ Rules:
   pattern and list co-required updates in Implementation Approach
 - For refactoring milestones, populate Behavioral Inventory
 - Flag ambiguities as open questions
+- Cite architecture docs and specs by section name, never by line number.
+  Take step scope and sequencing from PLAN.md or the migration notes, not
+  from an architecture doc.
 - Do not write code
 ```
 
@@ -106,6 +109,11 @@ Verify BRIEF.md: criteria match milestone, file list complete, no
 blocking open questions. **Scope check**: preserve the approved cohesive
 outcome; propose a split only per `brief-template.md`, "Scope validation" and
 "Size by risk and reward".
+
+Before launch, measure every number an acceptance criterion or stop rule
+depends on (a coverage count, a threshold, an expected total), and dry-run
+each gate command on the base. A number the brief only predicts is a scout
+question (`../SKILL.md`, step 0).
 
 ---
 

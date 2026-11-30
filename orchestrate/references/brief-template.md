@@ -21,8 +21,17 @@ audit and gate. Milestones that are too large make a failure hard to trace to
 its cause. Split one only where the split makes failures traceable in a way
 the single milestone could not. Within a milestone, the worker keeps each
 concern a separable change and runs its owning tests after each, so a later
-failure traces to one concern. The worker does not commit; the orchestrator
-commits after the audit.
+failure traces to one concern. Each worker commits its own edits; the
+milestone is accepted after the audit.
+
+## Agent handoffs
+
+Estimate the size of the change. If it is more than one implementation agent
+can carry through its gates, plan the handoffs in the brief: agents run one
+after another on the same branch, each with its own edits, checks and a full
+gate at its end, and the milestone gets one audit after the last. A handoff
+is not a split: the outcome and acceptance criteria stay the milestone's. Do
+not divide a planned handoff further.
 
 ## Template
 
@@ -119,5 +128,9 @@ If none: "None."
 
 ## Open Questions
 
-[Orchestrator resolves before launching implementation.]
+[The orchestrator resolves these before launching implementation by
+rewriting the sections each answer changes and deleting the question. Do
+not append an answers section. An answer that arrives after launch goes to
+the running agent as a dated note, and is written into the body before the
+next agent reads the brief.]
 ```
