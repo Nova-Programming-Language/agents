@@ -64,6 +64,9 @@ Structure", in order:
    concrete examples.
 9. Cross-document concerns.
 
+Add no other sections; review findings and decision records are not part
+of the doc.
+
 Use prose for reasoning and bullet lists only for enumerations: state what,
 why, and what it prevents (`references/document-quality.md`).
 

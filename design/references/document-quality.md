@@ -108,3 +108,9 @@ State what, why, and what it prevents.
 - **Missing change patterns**: thorough description, no modification guide.
 - **Prose-free invariant**: "all nodes have types" without explaining
   what breaks downstream or what the forbidden recovery is.
+- **Process history**: rulings, who decided what and when, review or audit
+  rounds, dates and commit hashes. The doc states the current design; cite
+  the spec section a rule rests on, not the decision behind it. History goes
+  in project notes.
+- **Machine-local references**: absolute or scratch paths, and `file:line`
+  citations. Cite repo-relative paths and name functions or types.
