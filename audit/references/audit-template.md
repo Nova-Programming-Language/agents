@@ -9,7 +9,7 @@ is created: `# [Project slug] Audits`.
 
 - Base: `[commit]` ([caller | STATUS.md | BRIEF.md | PLAN.md | HEAD | merge-base])
 - Scope: committed `[base]..HEAD` [+ uncommitted] [+ untracked: list]
-- Depth: [focused | full] — [one-line reason]
+- Depth: [focused | full | re-audit] — [one-line reason]
 
 ### Verdict
 
@@ -20,6 +20,7 @@ is created: `# [Project slug] Audits`.
 ### Findings
 
 1. [Finding title]
+   - kind: [regression | prior class (finding N, date) | pre-existing (owner) | note]
    - evidence: `path/to/file:123`, `path/to/file:456`
    - [what is wrong]
    - commands: `[exact command that produced the evidence]`
@@ -38,10 +39,13 @@ is created: `# [Project slug] Audits`.
 
 - Architecture: [clean | issues | unverified — doc gap] — docs used: [list]
 - Repairs: [N/A | clean | issues — owning component vs. where the fix landed]
+- Prior classes: [none listed | held | no single home — rule, fact]
 - Abstraction: [clean | issues]
 - Semantic families: [unified | divergence]
 - Patterns: [consistent | breaks]
 - Integrity: [clean | issues]
+- Refactoring: [N/A | clean | issues]
+- Function size: [clean | notes]
 - Scope: [clean | out-of-scope changes]
 
 ### Forward Impact
@@ -68,4 +72,4 @@ is created: `# [Project slug] Audits`.
   goes here, with its owner named — the milestone that exposed a defect does
   not inherit its fix.
 - Earlier sections may be cited for progress ("finding 2 from YYYY-MM-DD is
-  resolved") but never edited.
+  resolved").

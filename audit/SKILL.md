@@ -5,15 +5,12 @@ description: Audit finished work against its brief, plan and architecture docs, 
 
 # Audit
 
-## When to Use
-
-After any implementation, before it is committed or the milestone is closed.
-Works standalone, from `fix-test` step 6, or in the orchestrate pipeline.
-
 ## Dimensions
 
-Every audit evaluates three dimensions. All must be clean to pass.
-Criteria are in `references/structural-checks.md`.
+Every audit evaluates three dimensions, with criteria in
+`references/structural-checks.md`. A finding blocks unless it is under
+Patterns or Function Size; those are notes. Any blocking finding fails the
+audit.
 
 1. **Functional** — does the code meet every acceptance criterion and the
    rest of the brief? (Completeness)
@@ -30,24 +27,29 @@ Report one truthful state: `scaffolded`, `implemented-but-not-exposed`,
 
 ### Pre-existing problems
 
-A problem counts against this change unless it is pre-existing. It is
-pre-existing only if the approved brief, design, or rule text already allowed
-it *and* it was already present at the project's recorded base. Never compare
-against the previous fix round's commit — that lets one round's defect pass
-as pre-existing in the next.
+A problem counts against this change unless the approved brief, design or
+rule text already allowed it *and* it was present at the last audited close of
+the code that owns it (the project's recorded base if none). Never compare
+against the previous fix round's commit. A pre-existing problem goes to its
+owner's class (structural-checks, "Prior Classes") and does not block this
+change.
 
 ## Inputs
 
+0. Read `references/structural-checks.md` and `references/audit-template.md`
+   before evaluating.
 1. **What was asked** — BRIEF.md, commit message, or user description
 2. **What changed** — the diff from the base to the working tree; find the
-   base and pick a focused or full depth per `references/scope-and-depth.md`.
+   base and pick a depth per `references/scope-and-depth.md`.
    Depth never skips an audit: small changes are where shortcuts hide.
-3. **What comes next** — PLAN.md or user context
+3. **What comes next** — PLAN.md's milestones after this one, or user context
+4. Read when present: PROJECT.md "Shared Semantic Families" and "Owning
+   Components" only
 
 ## Output
 
 Append a dated section to `project-notes/<slug>/AUDIT.md` (standalone:
 `project-notes/fix-<issue-or-branch>/`) per `references/audit-template.md`.
 The audit reports findings only: it never fixes code, and AUDIT.md is the
-only file it writes. To run it as a separate agent, fill in
+only file it writes. To spawn it as an agent, use
 `references/audit-prompt.md`.

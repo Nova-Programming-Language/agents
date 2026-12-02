@@ -21,19 +21,11 @@ is committed:
 
 ## Depth
 
-Pick a depth, record it and the reason, and run only that depth's checks.
-Depth never skips an audit: small changes are where shortcuts hide.
+Pick a depth, record it and the reason, and run only its checks. Depth never
+skips an audit: small changes are where shortcuts hide. When unsure, use full.
 
-**Focused**
-- Use when: one component, no public contract or interface change, not a
-  refactor or migration (typically a single test fix).
-- Run: functional criteria, Architecture, Repairs, Integrity, Scope;
-  Patterns and Function
-  Size on touched lines only; forward impact in one line.
-- Skip: completion matrix, Refactoring Integrity, the Abstraction survey of
-  neighboring files.
-
-**Full** — everything else, including a milestone gate or any focused check
-that finds a structural problem. Run every check.
-
-When unsure, use full.
+| Depth | Use when | Run |
+|---|---|---|
+| Focused | one component, no public contract or interface change, not a refactor or migration (typically one test fix) | functional criteria, Architecture, Repairs, Prior Classes, Integrity, Scope; Patterns and Function Size on touched lines; forward impact in one line. Skip the completion matrix, Refactoring Integrity and the Abstraction survey of neighbouring files |
+| Full | everything else, including a milestone gate, or a focused check that finds a structural problem | every check |
+| Re-audit | after a fix round | Prior Classes over every prior finding's class, plus regressions; other checks at focused depth on the fix diff. Never focused alone |

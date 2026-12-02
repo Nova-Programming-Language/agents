@@ -50,16 +50,25 @@ STATUS.md, or BRIEF.md). Reasoning and wrong-layer patterns are in
   in the codebase (not just the diff) that enforces or depends on it. An
   uncovered site in the class is a finding; several independent
   implementations of one rule are a finding.
-- **Re-audits**: check every site in the class, not only the ones flagged
-  last time. If an earlier finding's class has come back in a new form,
-  report **"no single home"** as a structural blocker — the remedy is design,
-  not another site.
 - **Regression test layer**: the test pins the violated contract in the
   owning component, not the symptom where it surfaced. If not, name the
   component it belongs in.
 - **Recorded**: a fix to another component's defect has a diagnosis, issue,
   or declared-regression record. Absorbing it unrecorded is the finding, even
   if the repair is correct.
+
+## Prior Classes
+
+Every audit. A class is the rule violated plus the fact or check that has no
+single home; name both. The prompt lists prior blocking classes from this step
+and earlier steps.
+
+- A finding with the same rule and fact as a prior class is **no single
+  home**: a structural blocker whose remedy is design, not another site.
+- Several independent implementations of one rule block on a first audit
+  too.
+- In a re-audit, probe every axis of each prior class, not only the flagged
+  forms.
 
 ## Abstraction
 
@@ -90,88 +99,57 @@ Constructs that share meaning at some layer (see
 - If paths split, is the divergence justified by different observable
   semantics, not just syntax?
 
-## Patterns
+## Patterns (notes)
 
-- Does new code follow established conventions (error handling, naming,
-  control flow, data access, test organization)?
-- **Naming**: flag generic names (`data`, `result`, `tmp`, `val`, `info`,
-  `manager`), misleading names (function named `validate` that transforms),
-  non-predicate booleans, inconsistent granularity. Check whether the
-  brief flagged naming issues in existing code.
-- **Comments**: flag restated-code comments, missing *why* comments on
-  non-obvious paths, stale comments near changed lines, new TODO/FIXMEs.
+- New code follows established conventions (error handling, naming, control
+  flow, data access, test organization).
+- Names: generic (`data`, `tmp`, `manager`), misleading, non-predicate
+  booleans. Comments: restating code, missing *why*, stale, new TODO/FIXME.
 
-## Function Size and Complexity
+## Function Size (notes)
 
-Check every new or significantly modified function:
-
-- Exceeds ~50 lines with mixed concerns? Recommend decomposition.
-- 3+ nesting levels? Inner blocks likely deserve named functions.
-- Comment-delimited phases ("--- step 2 ---")? Each phase is a split
-  candidate.
-- Brief described multiple steps but they live in one function?
-- More than 4-5 parameters? Inputs may need grouping.
-
-Exception: long match/switch with minimal per-arm logic (1-3 lines) is
-fine. The concern is mixed responsibilities, not line count alone.
+Over ~50 lines with mixed concerns, 3+ nesting levels, comment-delimited
+phases, one function for several brief steps, or 5+ parameters: note a split.
+A long match with 1–3 lines per arm is fine.
 
 ## Completeness
 
 - **Brief coverage**: every BRIEF.md acceptance criterion, approach step,
-  done-when condition, and listed file is accounted for. If listed files
-  were skipped, does the implementation work without them? Verify STATUS.md
+  done-when condition and listed file is accounted for; verify STATUS.md
   "Done" claims against the diff.
-- **Completion matrix**: for broad public contracts, check every applicable
-  cell of the plan's completion matrix (see
-  `../../project-creation/references/plan-template.md`), or build an equivalent
-  inventory: success/failure behavior, engines/surfaces, lifecycle,
-  packaging. A subset cannot pass the original criteria. Classify the result
-  using the truthful states in `../SKILL.md`.
-- **No deferral**: agents cannot descope brief items. The only valid reasons
-  for unfinished work are a verifiable technical blocker (with evidence) or
-  explicit user descoping. "Deferred to next milestone" is not valid, and
-  neither is a hold that rests on an unmeasured premise. Sizing trade-off:
-  `../../orchestrate/references/brief-template.md`, "Size by risk and reward".
-- **Placeholders**: search for `pass`, TODO/unimplemented markers,
-  placeholder panics, unconditional unsupported results, empty-success
-  responses, ignored errors, and test-only dispatch in production paths.
-  Then read the control flow — renamed or indirect placeholders evade text
-  search. A placeholder is acceptable only when outside the committed public
-  contract and unreachable from it.
+- **Completion matrix**: for broad public contracts, every applicable cell of
+  the plan's matrix (`../../project-creation/references/plan-template.md`) or
+  an equivalent inventory; classify per `../SKILL.md`'s truthful states.
+- **No deferral**: unfinished work needs a verifiable blocker or explicit
+  user descoping (`../../orchestrate/references/brief-template.md`, "Size by
+  risk and reward").
+- **Placeholders**: search for TODO/unimplemented markers, placeholder
+  panics, unconditional unsupported or empty-success results, ignored errors
+  and test-only dispatch, then read the control flow. Acceptable only outside
+  the committed public contract and unreachable from it.
 
 ## Integrity
 
-Catches code that appears to work but hides problems.
+Code that appears to work but hides problems:
 
-- **Shortcuts**: string matching, heuristics, or hardcoded values where the
-  architecture specifies a proper source. Magic numbers or branches that
-  only make specific tests pass. Force-unwrapping where proper error
-  handling is expected. TODO/FIXME claiming completion.
-- **Silent failures**: swallowed errors, catch-and-ignore, default-on-
-  failure, catch-all branches that should be explicit.
-- **Bug cover-ups**: nil checks for never-nil values, clamping out-of-range
-  values, wrapping buggy code instead of correcting it, "defensive" checks
-  hiding upstream contract violations. Modified test expectations — verify
-  they're correct, not just matching wrong output.
-- **Error paths**: new error conditions without tests. Generic error
-  messages. Missing negative validation from the brief.
+- **Shortcuts**: string matching, heuristics, hardcoded values or test-only
+  branches where the architecture names a source.
+- **Silent failures**: swallowed errors, default-on-failure, catch-alls.
+- **Cover-ups**: checks that hide an upstream contract violation, clamping,
+  wrapping buggy code; changed test expectations not shown to be correct.
+- **Error paths**: new error conditions without tests; generic messages.
 
 ## Refactoring Integrity
 
-Applies when the diff moves code between components. Refactoring should
-result in a net reduction in lines of code. If the diff adds more than
-it removes, flag it — the refactor is adding complexity, not reducing it.
+Applies when code moves between components; it should reduce lines, and a
+net addition is a finding.
 
-- **Behavioral inventory**: if BRIEF.md has one, verify each item exists
-  and is reachable in the new location. Extra attention to items marked
-  "no existing test coverage." Flag missing inventory on refactoring
-  milestones.
-- **Deletion balance**: every major deleted block should have a
-  corresponding addition. Intentional removals must be stated in the
-  brief. Unexplained deletions are findings.
-- **Caller updates**: moved code must have updated call sites. Changed
-  interfaces must have updated consumers. Dead code at a new location
-  (no callers) means the behavior was effectively dropped.
+- **Behavioral inventory**: each BRIEF.md item exists and is reachable at
+  the new location; flag a refactor with no inventory.
+- **Deletion balance**: each deleted block has its addition or a stated
+  removal.
+- **Caller updates**: call sites and consumers are updated; dead code at the
+  new location means dropped behavior.
 
 ## Scope
 

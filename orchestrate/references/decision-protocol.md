@@ -7,7 +7,7 @@ Attribute every failure before routing it, per
 
 ## Pass
 
-All dimensions clean.
+No blocking finding.
 
 1. Commit using `checkin`. Record commit hash in STATUS.md.
 2. Mark milestone complete, set next milestone in STATUS.md.
@@ -20,7 +20,7 @@ applicable completion-matrix cell is proven.
 
 ## Fail
 
-Any dimension has issues. Escalate to the user with AUDIT.md findings,
+A blocking finding. Escalate to the user with AUDIT.md findings,
 failed dimension(s), and recommended remediation. Wait for user direction.
 No automatic retries.
 
@@ -33,6 +33,13 @@ that owns it, the milestone that owns the work, and which suite or fixture
 decided that. If no fixture covers the boundary the failure crossed, say so —
 the missing fixture is part of the remediation, because without it the next
 failure on that seam is attributed by argument again.
+
+- Every audit prompt lists the prior blocking classes (rule + fact) from this
+  step and earlier steps. Never narrow a re-audit below them or redefine
+  pre-existing.
+- A fix round gets its own brief with a test grid over each axis of every
+  class it fixes; the re-audit uses the same grid.
+- An accepted engineering call does not waive a structural finding.
 
 A recommended remediation that repairs a lower layer's defect in the current
 layer is not a remediation. Say plainly that the fix belongs elsewhere.
