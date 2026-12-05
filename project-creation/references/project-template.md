@@ -86,6 +86,8 @@ Mark `yes`, `no`, or `N/A` and add short notes when useful.
 ## Locked Decisions
 
 - decision:
+- Spec rulings are recorded in the decision record (profile §Decisions), not
+  here; list here only the project's own scope and approach decisions.
 
 ## Open Questions / Blockers
 
