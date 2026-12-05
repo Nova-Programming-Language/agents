@@ -29,6 +29,7 @@ that don't apply. A skill that finds a needed section missing asks the user.
 | Section | Holds |
 |---|---|
 | Paths | Where specs, architecture docs, the architecture map (which also names the components), the semantic-families doc, an exemplar architecture doc, project notes, reports, status files, and logs live |
+| Decisions | Where the owner's rulings on requirement questions are recorded (the decision record), and who the owner is |
 | Rules | The project's rules file, authority order (which document wins on conflict), and language-semantics notes agents must keep in mind |
 | Build | Build commands for each artifact, rebuild/clean steps, artifact locations, how to tell an artifact is stale |
 | Environments | Pinned containers or remote hosts, and how to run builds and tests in them |

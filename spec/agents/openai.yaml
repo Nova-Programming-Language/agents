@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec"
+  short_description: "Write specs and decide requirement questions"
+  default_prompt: "Use $spec to draft this spec change or decide this requirement question."
