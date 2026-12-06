@@ -70,6 +70,13 @@ co-required component updates here.]
 - Design decisions, forbidden approaches, dependencies, files not to modify
 - Naming conventions — note existing patterns and flag inconsistencies
 
+## Validation Tiers
+
+- [tool or command]: targeted | exhaustive
+- *Targeted* tools run while implementing, scoped to the change. *Exhaustive*
+  tools (whole suites, grids, corpus sweeps, full regression) run once, at the
+  gate, and never between commits. Name every test tool this work uses.
+
 ## Done When
 
 - [ ] [command] produces [expected output]
