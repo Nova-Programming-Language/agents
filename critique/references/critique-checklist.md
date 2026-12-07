@@ -35,6 +35,9 @@ projects. Read `../../design/references/document-quality.md` for standards.
 
 ## Implementation Plans
 - Milestones sized and sequenced correctly
+- Milestones follow the design's semantic families: a family's shared core
+  lands, complete, before any of its forms; no family's core is built in
+  parts across milestones
 - Cohesive milestones, split only per
   `../../orchestrate/references/brief-template.md`, "Scope validation" and
   "Size by risk and reward"

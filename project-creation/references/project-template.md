@@ -62,10 +62,10 @@ Mark `yes`, `no`, or `N/A` and add short notes when useful.
 - what must fail loudly:
 - where fallback is forbidden:
 
-### Shared Semantic Families
+### Design Sections in Scope
 
-- constructs that should share a path:
-- constructs that truly diverge:
+- [design doc, section]: the semantic families, shared cores and divergence
+  points this project implements (cited, not restated)
 
 ## Review Gates
 

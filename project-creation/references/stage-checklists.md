@@ -58,8 +58,11 @@ Agent actions:
 - run an AI critique pass on the resulting draft before human review
 - record authoritative docs and locked design decisions in `PROJECT.md`
 - record affected command surfaces and contract boundaries explicitly
-- identify shared semantic families, divergence points, and source-of-truth
-  boundaries
+- check that the design states each semantic family the project touches,
+  with its shared core and its divergence points, and the source-of-truth
+  boundaries; cite those design sections in `PROJECT.md`, do not restate them;
+  where the design lacks a family or its core, send it to `design` before
+  planning
 
 Required artifact updates:
 
@@ -90,6 +93,10 @@ Required skill:
 Agent actions:
 
 - break the project into cohesive, independently auditable milestones
+- derive milestone order from the design's families: a family's shared core
+  lands, complete, in the first milestone that needs any of its forms; later
+  milestones add forms only as specializations of it; a milestone's scope is
+  the design sections it implements
 - identify owning components and cross-command impact for each milestone
 - define proof commands and negative validation for each milestone
 - for a broad public contract, create a completion matrix that inventories
