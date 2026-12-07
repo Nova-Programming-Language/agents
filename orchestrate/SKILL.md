@@ -62,6 +62,13 @@ After the agent returns, read STATUS.md for the final marker:
 Spawn an audit agent per the `audit` skill; it appends a dated section to
 `project-notes/<slug>/AUDIT.md`.
 
+**Review prompts add focus; they never remove the reviewer's checklist.** A
+prompt to a critique or audit may name what to look at first (a diff, a
+ruling, a finding class), but the reviewer still applies its full structural
+checks to the whole artifact: semantic families and their shared cores, one
+home per rule, source-of-truth boundaries. Say "focus on X", never "check only
+X".
+
 ### 4. Evaluate (orchestrator)
 Read the latest AUDIT.md section. Attribute any failure per
 `../references/failure-attribution.md`, then route per
@@ -79,6 +86,12 @@ After a passing audit, commit with `checkin`.
 Run the validation gate PLAN.md assigns, check plan coherence, and check
 cumulative progress, per `references/decision-protocol.md`. Choose which tests
 to run per `../regressions/SKILL.md`, "When to Run What".
+
+**Structural review at each milestone boundary.** Before briefing the next
+milestone, run one critique of the whole design as it now stands, not of the
+latest change: the semantic-family check across every construct it covers, and
+one home per rule. A design that grew by many small passes is re-read whole
+before more code is built on it.
 
 ## Orchestrator Discipline
 

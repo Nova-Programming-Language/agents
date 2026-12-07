@@ -25,6 +25,16 @@ projects. Read `../../design/references/document-quality.md` for standards.
   boundary, failure mode?
 - "Not responsible for" clear enough to prevent misplaced logic?
 
+### Semantic families
+- List the constructs the doc covers and group them into semantic families
+  (`../../references/semantic-family.md`).
+- Each family states one shared core, once; every form cites it and states
+  only where it diverges — the layer and the observable reason.
+- A form that restates the core, or a family with no stated core, is a high
+  finding.
+- Run this over the whole document even when the review is scoped to a diff:
+  a diff can be locally consistent and still add a parallel path.
+
 ### Technical completeness
 - Contract definition, affected command surfaces, authoritative doc links
 - Source-of-truth ownership, required-data behavior, loud-failure behavior
