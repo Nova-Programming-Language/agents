@@ -2,6 +2,15 @@
 
 The briefing agent writes `project-notes/<slug>/BRIEF.md`.
 
+**What a brief holds.** Only what is specific to this work: the design
+sections it implements (cited, not restated), measured facts the design does
+not contain, the rulings that apply (cited), acceptance (gate, thresholds,
+stop rules), and the project's test tools by tier. It restates no skill,
+profile or design text, and gives no implementation order: structure comes
+from the design, process from the skills. If the design does not state a
+construct's semantic family and shared core, stop and send it to `design`
+before writing the brief.
+
 One brief = one cohesive milestone outcome. Keep co-required branches,
 engines, and lifecycle work together when they form one public contract.
 Do not reduce the approved outcome merely to make a smaller brief.

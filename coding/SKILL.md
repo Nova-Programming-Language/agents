@@ -179,9 +179,11 @@ risk and reward".
 
 ## When Invoked by Orchestrate
 
-Read BRIEF.md, follow its approach, and update STATUS.md when done or
-blocked. The brief and plan take precedence over this skill's defaults, but
-not over the project's rules file or source-of-truth rules
+Read BRIEF.md, follow it, and update STATUS.md when done or blocked. The
+brief adds to this skill and the others; it does not replace them. Where the
+brief departs from a skill's rule, it says so explicitly ("Departs from
+`<skill>` §X because …"); where it is silent, the skill applies. No brief
+overrides the project's rules file or source-of-truth rules
 (`../references/project-profile.md`, "Authority"). If the brief conflicts with
 them, write `[blocked]` naming the conflict; do not implement it.
 
