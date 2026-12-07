@@ -37,6 +37,15 @@ unit or diagnostic coverage.
 Directory placement is a convention, not the semantic source of truth: test
 form and engine come from the file contents plus annotation semantics.
 
+## Test the Family, Not Each Form
+
+When constructs share a semantic family (`../references/semantic-family.md`;
+the design names the family and its shared core), test each shared rule once
+against the family's core. Add an equivalence check that writes one program in
+every form of the family and requires identical results (verdict, reports,
+types, recorded facts). Plant one test that fails when a form bypasses the
+core. Per-form tests cover only where the form observably differs.
+
 ## Required Annotation Rules
 
 Follow the annotation rules in profile §Tests: which annotations apply to
