@@ -65,4 +65,5 @@ and what implementations must do.
     ask for. Where their guidance is ambiguous, or would have consequences
     they may not have intended (other cases it changes, a conflict with an
     earlier decision, an input that becomes an error or stops being one),
-    raise it with them before writing it, with a concrete example.
+    raise it with them before writing it, with a concrete example. Text the
+    agent proposes is marked as proposed until the owner approves it.
