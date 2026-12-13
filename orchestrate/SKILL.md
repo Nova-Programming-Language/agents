@@ -107,6 +107,11 @@ before more code is built on it.
 - Read outcomes from the artifact files (STATUS.md, AUDIT.md, BRIEF.md), not
   from agent return messages. The markers `[done]`, `[blocked]`, and
   `[checkpoint]` are the authoritative signal.
+- Decide from the source, not memory. Before routing an audit, writing a
+  brief, asking the user a question, or telling an agent what the design or
+  another agent says, re-read the governing text (decision protocol, project
+  rules file, spec/design, STATE) and act from it; if you depart from a rule,
+  tell the user which and why.
 
 ### Choosing the Agent's Model
 
