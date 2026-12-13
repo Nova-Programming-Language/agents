@@ -24,6 +24,10 @@ A blocking finding. Escalate to the user with AUDIT.md findings,
 failed dimension(s), and recommended remediation. Wait for user direction.
 No automatic retries.
 
+When the audit's remedy is design (the design needs work, or problems recur
+in the same area), the next step is design work on that area, not a fix
+round, and the user is told.
+
 At most one fix round per step. If the re-audit fails, or the fix round
 itself introduced a blocker, the step returns to design and the user is
 told; it does not get a second fix round.

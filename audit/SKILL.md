@@ -25,6 +25,22 @@ Never certify a tested subset while original acceptance criteria remain.
 Report one truthful state: `scaffolded`, `implemented-but-not-exposed`,
 `exposed`, or `release-verified`. Only the last counts as fully complete.
 
+### When the design needs work, not the code
+
+An audit may conclude that the design needs work rather than the code: the
+code follows the design, or cannot be fixed site by site, because the design
+lacks a component, a single home for a decision, or a rule. Say so in the
+verdict and name the area of the design; do not convert it into a list of
+site fixes.
+
+Recurring problems in the same area are a sign the design needs to be
+reconsidered. When findings in one component or one decision recur across
+audits or fix rounds — the same class reopened, new sites of an old class,
+or each fix breaking a neighbour — treat the recurrence itself as a finding:
+name the area, the audits it recurred in, and the structural cause, and set
+the remedy to design. Read the component as a whole for this, not only the
+diff or one file at a time.
+
 ### Pre-existing problems
 
 A problem counts against this change unless the approved brief, design or

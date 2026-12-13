@@ -15,6 +15,7 @@ is created: `# [Project slug] Audits`.
 
 - Result: [PASS | FAIL — failed dimension(s)]
 - Truthful state: [scaffolded | implemented-but-not-exposed | exposed | release-verified]
+- Remedy: [code | design — the area of the design that needs work, and the recurring findings that show it]
 - [Two or three sentences: what was audited and the key findings.]
 
 ### Findings
