@@ -46,8 +46,10 @@ here.
 - Run canonical/full regression only at the production-changing milestone
   gates PLAN.md defines and at final release, not after every file,
   checkpoint, or documentation-only milestone.
-- **Failures with suites still queued.** Start diagnosing the reported
-  failures while the queue runs; it needs no build. If the likely fix changes
+- **Failures with suites still queued.** Run a queue so each step's result
+  reaches you when the step finishes, or so the queue stops on a failure.
+  Start diagnosing the reported failures while the queue runs; it needs no
+  build. If the likely fix changes
   code the queued suites exercise, stop the queue after the current step, fix,
   and restart from the affected suites. Otherwise let the queue run and
   afterwards rerun only the suites the fix touches.
