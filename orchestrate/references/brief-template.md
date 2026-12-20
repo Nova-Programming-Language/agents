@@ -82,9 +82,9 @@ co-required component updates here.]
 ## Validation Tiers
 
 - [tool or command]: targeted | exhaustive
-- *Targeted* tools run while implementing, scoped to the change. *Exhaustive*
-  tools (whole suites, grids, corpus sweeps, full regression) run once, at the
-  gate, and never between commits. Name every test tool this work uses.
+- Name every test tool this work uses. Tiers and when each runs follow
+  `../../regressions/SKILL.md`, "When to Run What"; for each tool, state what
+  its run can show that is not already known.
 
 ## Done When
 

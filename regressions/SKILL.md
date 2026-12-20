@@ -41,6 +41,9 @@ here.
 - After each fix, run only the owning tests: the build and the tests that own
   the changed code. Run the owning component's suite once, at the milestone
   gate. Rerun a test only if the change since it last passed can affect it.
+- Run a test only when it could show something not already known: take base
+  results from their record instead of re-running the base, and prove code the
+  change cannot reach yet with unit tests rather than suites.
 - When a change touches shared code (utilities, data structures, common
   paths), also run the tests of the components that consume it.
 - Run canonical/full regression only at the production-changing milestone

@@ -110,14 +110,7 @@ git push origin <branch>
 
 ## Post-Commit Validation
 
-Use repo judgment:
-
-- small change: rerun the targeted build check (profile §Build) or targeted
-  tests (profile §Tests)
-- broader change: suggest or run the relevant regression workflow
-
-For full-suite regression, use the full-regression command in profile
-§Regression.
+Choose the post-commit tests per `../regressions/SKILL.md`, "When to Run What".
 
 ## Communication Expectations
 

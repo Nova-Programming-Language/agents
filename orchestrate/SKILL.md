@@ -148,10 +148,11 @@ accept its result per `../references/package-onboarding.md`, "Delegated work".
 Attribute every failure before routing it, per
 `../references/failure-attribution.md`. Two obligations are the orchestrator's:
 
-- **Milestones carry entry and exit gates.** Start a milestone by running the
-  prior milestones' suites and recording the counts in STATUS.md. Close it by
-  passing its own suite with every prior suite still green at a recorded
-  commit. Never start a milestone on a red baseline; escalate instead.
+- **Each milestone keeps earlier work passing.** Start it only from a state
+  where every earlier milestone's tests pass, so new failures are its own;
+  close it only when its own tests pass and earlier ones still do. If the
+  starting state is failing, escalate instead of starting. Which runs
+  establish this is in `../regressions/SKILL.md`, "When to Run What".
 - **The fix site is not negotiable by convenience.** Do not accept a patch
   that compensates downstream for a lower layer's or another package's
   defect; route it per that reference, "When Another Component Owns It". An
