@@ -57,6 +57,10 @@ After the agent returns, read STATUS.md for the final marker:
 - `[blocked]` — one specific blocker. Route per the decision protocol.
 - Only `[checkpoint]` entries — the agent exited without completing. Route
   per **Incomplete** in `references/decision-protocol.md`.
+- Whenever an agent returns, compare the kinds of bug it fixed with those
+  fixed by earlier agents in this project; a kind fixed by two agents is a
+  design problem to handle before more work on it, per `../audit/SKILL.md`,
+  "Recurring problems".
 
 ### 3. Audit (agent)
 Spawn an audit agent per the `audit` skill; it appends a dated section to
