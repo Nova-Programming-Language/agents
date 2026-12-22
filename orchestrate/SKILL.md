@@ -46,9 +46,11 @@ Spawn a briefing agent (`references/agent-briefs.md`); it writes
 measured facts; a premise that contradicts or exceeds them is a defect.
 
 ### 2. Implement (agent)
-Spawn an implementation agent **in the foreground** and wait for its final
-message. `[checkpoint]` entries in STATUS.md do not mean it is done; they are
-progress while it works.
+Spawn an implementation agent in the background. Each time it writes a
+`[checkpoint]` entry to STATUS.md, read that entry and apply the checks of 2a
+(falling counts, scope, recurring kinds of bug); correct the agent with a
+message when one fails, and otherwise let it continue. A `[checkpoint]` entry
+is progress, not completion; the agent is done only when it returns.
 
 ### 2a. Check for completion (orchestrator)
 After the agent returns, read STATUS.md for the final marker:

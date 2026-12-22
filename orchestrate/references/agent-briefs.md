@@ -154,7 +154,8 @@ Implement the milestone:
   [blocked] naming it; a downstream workaround is rejected at audit. A
   missing two-sided boundary fixture is this milestone's work to add.
 - As you work, write progress to STATUS.md prefixed with `[checkpoint]`
-  (e.g., "[checkpoint] diagnosed root cause: [summary]").
+  (e.g., "[checkpoint] diagnosed root cause: [summary]"). Write one at least
+  every quarter of your budget, with the current counts the brief names.
 - Run long verification commands (full regression, whole-repo
   verification) in the FOREGROUND and wait for them. Never start one in
   your background and return: every process you started is killed when you
