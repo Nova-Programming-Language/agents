@@ -95,6 +95,7 @@ Rules:
   it attributes by guess and fixes at whatever layer is convenient.
 - If architecture doc has Common Change Patterns, identify the matching
   pattern and list co-required updates in Implementation Approach
+- Populate Components to Complete from the architecture docs and the code
 - For refactoring milestones, populate Behavioral Inventory
 - Flag ambiguities as open questions
 - Cite architecture docs and specs by section name, never by line number.

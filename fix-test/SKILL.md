@@ -11,6 +11,9 @@ Use when you have failing tests to fix. This skill enforces one-at-a-time
 resolution — each failure is diagnosed, fixed, audited, and committed
 before touching the next.
 
+Not for failures caused by an unfinished design change; continue that work per
+`../coding/SKILL.md`, "Architecture-Driven Work".
+
 Do NOT batch failures. Do NOT start a second fix before the first is
 committed.
 

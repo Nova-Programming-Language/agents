@@ -29,6 +29,11 @@ gap makes this section `unverified — doc gap`, never clean.
 - **Invariant preservation**: for each touched component, check its stated
   **Invariant** callouts still hold. Flag weakened invariants (e.g., a
   fallback where the architecture says "fail loudly") even if tests pass.
+- **Component completeness**: each component the brief lists does everything
+  its document says and holds every invariant, except what the plan assigns to
+  a named milestone. Search for consumers that bypass it by searching for,
+  rebuilding or guessing what it already decided. A missing part or a bypass
+  is a blocking finding, even when all tests pass.
 - **Doc currency**: if the diff moves ownership, changes a boundary or
   invariant, adds a change type with no Common Change Pattern, or adds, moves,
   or deletes paths the architecture map covers, the governing doc or map is

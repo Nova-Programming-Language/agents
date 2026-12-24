@@ -48,7 +48,7 @@ measured facts; a premise that contradicts or exceeds them is a defect.
 ### 2. Implement (agent)
 Spawn an implementation agent in the background. Each time it writes a
 `[checkpoint]` entry to STATUS.md, read that entry and apply the checks of 2a
-(falling counts, scope, recurring kinds of bug); correct the agent with a
+(progress, scope, recurring kinds of bug); correct the agent with a
 message when one fails, and otherwise let it continue. A `[checkpoint]` entry
 is progress, not completion; the agent is done only when it returns.
 
@@ -59,6 +59,9 @@ After the agent returns, read STATUS.md for the final marker:
 - `[blocked]` — one specific blocker. Route per the decision protocol.
 - Only `[checkpoint]` entries — the agent exited without completing. Route
   per **Incomplete** in `references/decision-protocol.md`.
+- Progress is components completed, consumers moved to them and replaced code
+  deleted (`../coding/SKILL.md`, "Architecture-Driven Work"). A falling
+  failure count alone is not progress.
 - Whenever an agent returns, compare the kinds of bug it fixed with those
   fixed by earlier agents in this project; a kind fixed by two agents is a
   design problem to handle before more work on it, per `../audit/SKILL.md`,

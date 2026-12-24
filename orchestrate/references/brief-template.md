@@ -93,6 +93,14 @@ co-required component updates here.]
 - [ ] no production placeholder, unconditional unsupported branch, empty
   success, ignored error, or promised-but-unreachable path remains
 
+## Components to Complete
+
+[One row per component this milestone builds or refactors, in the order to
+complete them, per `../../coding/SKILL.md`, "Architecture-Driven Work".]
+
+| Component (design section) | Invariants not yet held | Consumers left | Replaces (if anything) |
+|---|---|---|---|
+
 ## Behavioral Inventory (refactoring only)
 
 [Required when moving, extracting, or consolidating code. List every

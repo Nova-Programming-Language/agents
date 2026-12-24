@@ -167,8 +167,35 @@ rebuild if needed, state what was rebuilt.
 
 ## Architecture-Driven Work
 
-For evolution phases: read the phase plan, implement the whole requirement,
-do not reintroduce deprecated fallbacks, record blockers explicitly.
+The goal is to make the design true in the code, whether the code is new or
+being changed. Passing tests are evidence of that; they never set the goal,
+order or scope.
+
+**Work on one component at a time.**
+
+1. **Choose the component.** Start with one that the others depend on. Take
+   its responsibilities, owned state, interface and invariants from its
+   architecture document.
+2. **Complete it.** Build or refactor all of it, not just the part the
+   current consumer or failing test needs. It is complete when it does
+   everything its document says and holds every invariant. If something must
+   wait, get the plan changed to say what is left and which milestone
+   finishes it.
+3. **Then update its consumers.** Find every one by reading, not from
+   failures. Each uses the component's interface and never searches for,
+   rebuilds or guesses what the component already decided. If the interface
+   doesn't give a consumer what it needs, go back and fix the component or
+   its design; don't work around it in the consumer.
+4. **Delete what the component replaces**, including every correction that
+   made up for the old one. A consumer that bypasses the component is part of
+   this work, even if the original code did the same.
+5. **Verify, then move on.** Run the tests that own the component and the
+   changed consumers, plus a small program for each new or changed behavior.
+   If a test fails, decide by reading whether the code breaks an invariant or
+   the test states something else. Never shape the code around a test.
+
+Do not start the next component until this one is complete, its consumers use
+it, and what it replaced is gone.
 
 ## Depth-First Work
 
