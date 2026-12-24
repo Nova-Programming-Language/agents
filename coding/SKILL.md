@@ -178,9 +178,10 @@ order or scope.
    architecture document.
 2. **Complete it.** Build or refactor all of it, not just the part the
    current consumer or failing test needs. It is complete when it does
-   everything its document says and holds every invariant. If something must
-   wait, get the plan changed to say what is left and which milestone
-   finishes it.
+   everything its document says and holds every invariant. An older gap is in
+   scope if that document promises the behavior; otherwise record it as
+   separate work. If something must wait, get the plan changed to say what is
+   left and which milestone finishes it.
 3. **Then update its consumers.** Find every one by reading, not from
    failures. Each uses the component's interface and never searches for,
    rebuilds or guesses what the component already decided. If the interface
@@ -206,11 +207,11 @@ risk and reward".
 
 ## When Invoked by Orchestrate
 
-Read BRIEF.md, follow it, and update STATUS.md when done or blocked. The
-brief adds to this skill and the others; it does not replace them. Where the
-brief departs from a skill's rule, it says so explicitly ("Departs from
-`<skill>` §X because …"); where it is silent, the skill applies. No brief
-overrides the project's rules file or source-of-truth rules
+Read BRIEF.md, follow it, and record progress in PROGRESS.md. The brief adds
+to this skill and the others; it does not replace them. Where the brief
+departs from a skill's rule, it says so explicitly ("Departs from `<skill>` §X
+because …"); where it is silent, the skill applies. No brief overrides the
+project's rules file or source-of-truth rules
 (`../references/project-profile.md`, "Authority"). If the brief conflicts with
 them, write `[blocked]` naming the conflict; do not implement it.
 

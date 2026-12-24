@@ -30,7 +30,7 @@ the unit of delivery; split one only per `references/brief-template.md`,
   discriminating fact. Skip it for mechanical work whose premises are
   established.
 - The scout writes no production code and commits no fixtures; it records its
-  measurements in STATUS.md, and the brief is written from them.
+  measurements in PROGRESS.md, and the brief is written from them.
 - Never ratify a scope fence whose discriminating facts have not been measured
   to exist inside it.
 - **Design is required** when a milestone implements a rule that changes
@@ -47,13 +47,13 @@ measured facts; a premise that contradicts or exceeds them is a defect.
 
 ### 2. Implement (agent)
 Spawn an implementation agent in the background. Each time it writes a
-`[checkpoint]` entry to STATUS.md, read that entry and apply the checks of 2a
+`[checkpoint]` entry to PROGRESS.md, read that entry and apply the checks of 2a
 (progress, scope, recurring kinds of bug); correct the agent with a
 message when one fails, and otherwise let it continue. A `[checkpoint]` entry
 is progress, not completion; the agent is done only when it returns.
 
 ### 2a. Check for completion (orchestrator)
-After the agent returns, read STATUS.md for the final marker:
+After the agent returns, read PROGRESS.md for the final marker:
 - `[done]` — implemented and verified, not yet committed (the commit is
   step 5). Proceed to audit.
 - `[blocked]` — one specific blocker. Route per the decision protocol.
@@ -113,7 +113,7 @@ before more code is built on it.
   step boundary unless it contradicts the step in flight; then the step
   returns to design.
 - Never implement one rule on two parallel branches; merge first.
-- Read outcomes from the artifact files (STATUS.md, AUDIT.md, BRIEF.md), not
+- Read outcomes from the artifact files (PROGRESS.md, AUDIT.md), not
   from agent return messages. The markers `[done]`, `[blocked]`, and
   `[checkpoint]` are the authoritative signal.
 - Decide from the source, not memory. Before routing an audit, writing a
@@ -199,7 +199,8 @@ All in `project-notes/<slug>/`:
 |---|---|---|
 | PROJECT.md | project-creation | durable |
 | PLAN.md | project-creation / orchestrator | durable |
-| STATUS.md | all agents / orchestrator | point-in-time — REPLACED, never appended |
+| STATUS.md | orchestrator | point-in-time — REPLACED, never appended |
+| PROGRESS.md | scout and implementation agents | per-milestone; moved to LOG.md when it closes |
 | LOG.md | orchestrator | append-only history |
 | AUDIT.md | audit agent | append-only |
 | BRIEF.md | briefing agent | per-milestone |

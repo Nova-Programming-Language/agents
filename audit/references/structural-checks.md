@@ -42,14 +42,14 @@ gap makes this section `unverified — doc gap`, never clean.
 ## Repairs
 
 Applies when the diff fixes a failure. Read the diagnosis (commit message,
-STATUS.md, or BRIEF.md). Reasoning and wrong-layer patterns are in
+PROGRESS.md, or BRIEF.md). Reasoning and wrong-layer patterns are in
 `../../references/failure-attribution.md`.
 
 - **Placement**: the fix sits in the component whose contract was violated,
   even if a fix elsewhere turns the test green. The tell: the diff changes a
   component the diagnosis never named.
 - **Root cause**: the diff's causal chain reaches an identifiable root cause,
-  recorded in STATUS.md or the commit message. Symptom suppression and
+  recorded in PROGRESS.md or the commit message. Symptom suppression and
   batched unrelated changes are findings.
 - **Class coverage**: name the rule the defect violated and list every site
   in the codebase (not just the diff) that enforces or depends on it. An
@@ -119,9 +119,9 @@ A long match with 1–3 lines per arm is fine.
 
 ## Completeness
 
-- **Brief coverage**: every BRIEF.md acceptance criterion, approach step,
-  done-when condition and listed file is accounted for; verify STATUS.md
-  "Done" claims against the diff.
+- **Brief coverage**: every BRIEF.md acceptance criterion, component,
+  done-when condition and listed file is accounted for; verify PROGRESS.md
+  claims against the diff.
 - **Completion matrix**: for broad public contracts, every applicable cell of
   the plan's matrix (`../../project-creation/references/plan-template.md`) or
   an equivalent inventory; classify per `../SKILL.md`'s truthful states.

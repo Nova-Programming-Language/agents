@@ -69,12 +69,9 @@ nothing else. It follows the template above and stays roughly one screen.
   records software engineering work only (code changes, design decisions,
   milestones, technical blockers), not agent workflow (spawning agents,
   confirming commits, updating artifacts).
-- `[checkpoint]` markers are working state while their milestone is open.
-  When the milestone closes, move them to LOG.md and delete them from
-  STATUS.md.
+- Agents' `[checkpoint]` entries go in PROGRESS.md, not here.
 - Treat any of these as a defect to fix before doing anything else:
-  - STATUS.md carries more than one dated section, or any superseded
-    checkpoint
+  - STATUS.md carries more than one dated section, or any checkpoint
   - STATUS.md exceeds roughly 150 lines
   - a claim near the top is contradicted by a section further down
   - history appears in STATUS.md that is not also in LOG.md

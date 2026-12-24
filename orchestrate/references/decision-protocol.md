@@ -11,7 +11,8 @@ No blocking finding.
 
 1. Commit using `checkin`. Record commit hash in STATUS.md.
 2. Mark milestone complete, set next milestone in STATUS.md.
-3. Append milestone summary to LOG.md (software work only).
+3. Append the milestone summary and PROGRESS.md to LOG.md, then empty
+   PROGRESS.md.
 4. Run between-milestones checks before starting next milestone.
 
 An audit cannot pass only a subset of the original acceptance criteria. A
@@ -65,7 +66,7 @@ or pending, this is a premature exit, not a scope problem: recover it per
 
 Otherwise, do NOT re-run the same brief. Instead:
 
-1. Read STATUS.md for what was accomplished vs remaining.
+1. Read PROGRESS.md for what was accomplished vs remaining.
 2. Keep the remaining work in the current milestone. Sequential failures are
    not new phases.
 3. Propose a plan split only per `brief-template.md`, "Scope validation" and
@@ -81,31 +82,25 @@ After commit, before next milestone:
 
 Run the owning suite or broader gate assigned to this milestone in PLAN.md and
 compare against the baseline in STATUS.md. Choose tiers per
-`../../regressions/SKILL.md`, "When to Run What". Classify every change:
+`../../regressions/SKILL.md`, "When to Run What". The baseline shows what
+changed, not which side is right. Classify each change by the spec or design
+line that decides it, and cite the line; if none decides it, ask the user.
 
-- **Unexpected regression** — passing at baseline, now failing, not
-  declared in PLAN.md. Escalate. Attribute it before proposing any fix: the
-  current milestone may have broken it or only exposed a lower layer's
-  defect. Both escalate; they do not share a fix site (failure-attribution,
-  "When Another Component Owns It").
-- **Declared regression** — all four conditions: named in PLAN.md before
-  implementation, named a resolving milestone, milestone still exists,
-  recorded in STATUS.md. If any condition fails → unexpected.
-- **Improvement** — was failing, now passing. Record in STATUS.md.
+- **Correct change** — the line requires or allows the new behavior. Fix any
+  test that says otherwise.
+- **Defect** — the code breaks the line. Attribute it, then escalate, unless
+  it is a declared regression: named in PLAN.md before implementation, with a
+  resolving milestone that still exists, and recorded in STATUS.md.
 
-No retroactive declarations, vague declarations, open-ended resolution,
-or baseline updates before classification. Ambiguity defaults to
-unexpected — escalate.
-
-Never resolve a classification by weakening the failing test, by compensating
-for the failure in the current milestone's code, or by re-running until it
-passes. Each of those converts a locatable defect into an unlocatable one.
+Never settle a classification by weakening a test, compensating in the current
+milestone's code, or re-running until it passes. Update the baseline only
+after every change is classified.
 
 ### 2. Plan coherence
 
 Compare AUDIT.md against PLAN.md. Update PLAN.md to match reality. If a
-resolving milestone for a declared regression was removed, those
-regressions become unexpected — escalate. No retroactive declarations.
+resolving milestone for a declared regression was removed, escalate it. No
+retroactive declarations.
 
 ### 3. Cumulative progress
 

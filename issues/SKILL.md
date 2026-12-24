@@ -228,7 +228,7 @@ resolved, and close those with evidence.
   on commit.
 - **project-creation**: link issues to PROJECT.md acceptance criteria or
   PLAN.md milestones.
-- **regressions**: unexpected regressions become issues; declared regressions
+- **regressions**: undeclared defects become issues; declared regressions
   reference their resolving milestone, not an issue.
 
 ## References

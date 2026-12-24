@@ -34,7 +34,7 @@ relevant source files.
 For each numbered question: design the smallest probe that answers it
 (temporary instrumentation, throwaway repro programs, targeted dumps),
 run it, and record the finding. Probe artifacts go to scratchpad; every
-load-bearing fact goes into a STATUS.md `[checkpoint] <milestone>-scout:`
+load-bearing fact goes into a PROGRESS.md `[checkpoint] <milestone>-scout:`
 record (scratchpad is ephemeral — the record must stand alone).
 
 Rules:
@@ -45,7 +45,7 @@ Rules:
 - Distinguish clearly: measured facts vs named residual unknowns.
 
 Finish with a final `[checkpoint] <milestone>-scout: COMPLETE` (or
-[blocked]) in STATUS.md, leave the record in the working tree (do not
+[blocked]) in PROGRESS.md, leave the record in the working tree (do not
 commit it), and start your return message with the marker. Report: each
 question's answer, the residual unknowns, and anything measured that
 contradicts the plan.
@@ -53,7 +53,7 @@ contradicts the plan.
 
 ### After
 
-Read the scout's STATUS record. If findings contradict the milestone's
+Read the scout's PROGRESS.md record. If findings contradict the milestone's
 premises, update PLAN.md before briefing — do not brief against a
 falsified premise. Pass the scout record to the briefing agent as its
 primary factual source.
@@ -93,9 +93,8 @@ Rules:
   the components that are out of scope. Read
   <skills>/references/failure-attribution.md first. A worker given this can localize its own failures; a worker without
   it attributes by guess and fixes at whatever layer is convenient.
-- If architecture doc has Common Change Patterns, identify the matching
-  pattern and list co-required updates in Implementation Approach
-- Populate Components to Complete from the architecture docs and the code
+- Populate Components to Complete from the architecture docs, their Common
+  Change Patterns and the code
 - For refactoring milestones, populate Behavioral Inventory
 - Flag ambiguities as open questions
 - Cite architecture docs and specs by section name, never by line number.
@@ -154,7 +153,7 @@ Implement the milestone:
   component. If it is outside this brief's scope, file the defect and write
   [blocked] naming it; a downstream workaround is rejected at audit. A
   missing two-sided boundary fixture is this milestone's work to add.
-- As you work, write progress to STATUS.md prefixed with `[checkpoint]`
+- As you work, append progress to PROGRESS.md prefixed with `[checkpoint]`
   (e.g., "[checkpoint] diagnosed root cause: [summary]"). Write one at least
   every quarter of your budget, with the current counts the brief names.
 - Run long verification commands (full regression, whole-repo
@@ -166,10 +165,10 @@ Implement the milestone:
 
 When you are finished, you must do one of these two things:
 
-1. Write `[done]` to STATUS.md with the verification commands and their
+1. Write `[done]` to PROGRESS.md with the verification commands and their
    results. Do not commit: the orchestrator commits after the audit. Start
    your return message with `[done]`.
-2. Write `[blocked]` to STATUS.md with the specific blocker and
+2. Write `[blocked]` to PROGRESS.md with the specific blocker and
    evidence (file:line, command output). Start your return message
    with `[blocked]`.
 

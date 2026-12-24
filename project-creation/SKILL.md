@@ -18,7 +18,7 @@ All artifacts live in `project-notes/<slug>/`:
 |---|---|
 | PROJECT.md | Durable backbone: goals, criteria, constraints |
 | PLAN.md | Milestones, sequencing, validation commands |
-| STATUS.md | Current checkpoint, regression baseline, working state |
+| STATUS.md | Current state, regression baseline, working state |
 | LOG.md | Append-only session history |
 
 PROJECT.md must link to PRD (or `N/A` with reason), architecture docs

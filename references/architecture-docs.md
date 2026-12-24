@@ -31,7 +31,7 @@ A changed path with no map row, or whose governing doc lacks an
 this kind of change, is a **doc gap**. A doc gap is never a silent skip:
 
 - **Implementing or fixing**: follow the structure of the surrounding code,
-  do not invent new boundaries, and record the gap in STATUS.md (or the
+  do not invent new boundaries, and record the gap in PROGRESS.md (or the
   diagnosis).
 - **Audit**: report the Architecture check as `unverified — doc gap`, list
   each gap as a finding, and map its remediation to `design`. Unverified is

@@ -6,7 +6,7 @@ The briefing agent writes `project-notes/<slug>/BRIEF.md`.
 sections it implements (cited, not restated), measured facts the design does
 not contain, the rulings that apply (cited), acceptance (gate, thresholds,
 stop rules), and the project's test tools by tier. It restates no skill,
-profile or design text, and gives no implementation order: structure comes
+profile or design text, and gives no implementation steps: structure comes
 from the design, process from the skills. If the design does not state a
 construct's semantic family and shared core, stop and send it to `design`
 before writing the brief.
@@ -65,19 +65,9 @@ packaging. A subset cannot satisfy the original criteria.
 
 - `path/to/file` — [role: defines X / implements Y / tests Z]
 
-## Implementation Approach
-
-[Key steps from PLAN.md. Each step should map to roughly one function.
-If a step needs "and" or "then" joining unrelated concerns, split it.
-If the architecture doc has a matching Common Change Pattern, list the
-co-required component updates here.]
-
-1. ...
-
 ## Constraints
 
-- Design decisions, forbidden approaches, dependencies, files not to modify
-- Naming conventions — note existing patterns and flag inconsistencies
+- Rulings that apply (cited), dependencies, files not to modify
 
 ## Validation Tiers
 
@@ -96,7 +86,8 @@ co-required component updates here.]
 ## Components to Complete
 
 [One row per component this milestone builds or refactors, in the order to
-complete them, per `../../coding/SKILL.md`, "Architecture-Driven Work".]
+complete them, per `../../coding/SKILL.md`, "Architecture-Driven Work". Include
+the co-required updates of any matching Common Change Pattern.]
 
 | Component (design section) | Invariants not yet held | Consumers left | Replaces (if anything) |
 |---|---|---|---|

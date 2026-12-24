@@ -5,7 +5,9 @@ component owns the defect or which milestone owns the work.
 
 ## Core Rule
 
-A failure raises two questions, answered separately and in this order:
+First decide whether the code or the test is wrong, from the spec or design,
+never from earlier behavior. If the test is wrong, fix it, citing the line that
+decides it. If the code is wrong, answer two questions, in this order:
 
 1. **Structural** — whose contract was violated? This decides **where the fix
    goes**.
@@ -79,8 +81,7 @@ is wrong" without reasoning.
   milestone.
 - Attributing by opinion when no fixture covers the boundary, instead of
   adding the fixture.
-- Silently widening the milestone to repair another layer. The repair may be
-  correct; it is tracked, not absorbed.
+- Silently widening the milestone to repair another component. Track it.
 
 ## When Another Component Owns It
 
